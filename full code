@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Filter - Prices in Rupees</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .filters {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .filter-group {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .filter-group:last-child {
+            border-bottom: none;
+        }
+        
+        .filter-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-title i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+        
+        .category-list {
+            list-style: none;
+        }
+        
+        .category-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-item input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .category-item label {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .category-item label:hover {
+            color: #3498db;
+        }
+        
+        .price-input {
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .rating-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .rating-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .rating-option input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .rating-option label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .stars {
+            color: #FFD700;
+            margin-left: 5px;
+        }
+        
+        .products {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-category {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+        
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .no-products i {
+            font-size: 3rem;
+            color: #bdc3c7;
+            margin-bottom: 15px;
+        }
+        
+        .filter-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .filter-button i {
+            margin-right: 8px;
+        }
+        
+        .filter-button:hover {
+            background: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Product Filter</h1>
+        <p>Filter products by category, price range, and rating</p>
+    </header>
+    
+    <div class="container">
+        <div class="filters">
+            <div class="filter-group">
+                <h3 class="filter-title"><i class="fas fa-list"></i> Categories</h3>
+                <ul class="category-list">
+                    <li class="category-item">
+                        <input type="checkbox" id="electronics" data-category="Electronics" checked>
+                        <label for="electronics">Electronics</label>
+                    </li>
+                    <li class="category-item">
+                        <input type="checkbox" id="clothing" data-category="Clothing" checked>
+                        <label for="clothing">Clothing</label>
+                    </li>
+                    <li class="category-item">
+                        <input type="checkbox" id="books" data-category="Books" checked>
+                        <label for="books">Books</label>
+                    </li>
+                    <li class="category-item">
+                        <input type="checkbox" id="home" data-category="Home" checked>
+                        <label for="home">Home & Kitchen</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="filter-group">
+                <h3 class="filter-title"><i class="fas fa-tags"></i> Price Range</h3>
+                <input type="range" id="price-range" class="price-input" min="0" max="10000" value="10000">
+                <div class="price-values">
+                    <span>₹0</span>
+                    <span id="price-value">₹10000</span>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3 class="filter-title"><i class="fas fa-star"></i> Rating</h3>
+                <div class="rating-options">
+                    <div class="rating-option">
+                        <input type="radio" id="rating-all" name="rating" value="all" checked>
+                        <label for="rating-all">All Ratings</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="rating-4" name="rating" value="4">
+                        <label for="rating-4">4+ Stars <span class="stars">★★★★</span></label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="rating-3" name="rating" value="3">
+                        <label for="rating-3">3+ Stars <span class="stars">★★★</span></label>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="filter-button" id="apply-filters">
+                <i class="fas fa-filter"></i> Apply Filters
+            </button>
+        </div>
+        
+        <div class="products" id="products-container">
+            <!-- Products will be dynamically added here -->
+        </div>
+    </div>
+    
+    <script>
+        // Sample product data with prices in Rupees
+        const products = [
+            { id: 1, name: "Wireless Headphones", category: "Electronics", price: 4299, rating: 4.5, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9590cce6-b905-4fce-9782-204c7a8de9f3.png" },
+            { id: 2, name: "Smartphone", category: "Electronics", price: 25999, rating: 4.7, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/35869e27-59d9-4015-8c70-b92012a8fda9.png" },
+            { id: 3, name: "Cotton T-Shirt", category: "Clothing", price: 899, rating: 4.2, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2e064ae8-4503-44c3-b8b3-8d39443969a0.png" },
+            { id: 4, name: "Running Shoes", category: "Clothing", price: 3599, rating: 4.4, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d613d3f2-d290-4644-aace-913a69fbe898.png" },
+            { id: 5, name: "Science Fiction Novel", category: "Books", price: 499, rating: 4.6, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/784f05c3-7cfe-467a-ab9e-4a180d8b9322.png" },
+            { id: 6, name: "Coffee Maker", category: "Home", price: 3499, rating: 3.9, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8133cd18-6b1c-4d16-a09c-f1d9352f64cd.png" },
+            { id: 7, name: "Bluetooth Speaker", category: "Electronics", price: 2999, rating: 4.3, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f36f8da7-8ecd-4b5a-a705-a1ecd4b97ae8.png" },
+            { id: 8, name: "Winter Jacket", category: "Clothing", price: 4599, rating: 4.8, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/613d94aa-babb-45bb-a2c1-f98f0bd4c745.png" },
+            { id: 9, name: "Cookbook", category: "Books", price: 699, rating: 4.1, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9aadc045-638e-4d20-a85f-606afd315b8b.png" },
+            { id: 10, name: "Desk Lamp", category: "Home", price: 1299, rating: 4.0, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6257201e-c22b-4055-abc0-0050090b07b1.png" },
+            { id: 11, name: "Fitness Tracker", category: "Electronics", price: 2499, rating: 3.8, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/acb08092-6bd0-4f47-8ecc-9e8ee22c8718.png" },
+            { id: 12, name: "Jeans", category: "Clothing", price: 1999, rating: 4.5, image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a289f9e7-02e6-4a38-b0f6-dfc24e7da0e7.png" }
+        ];
+
+        // DOM elements
+        const productsContainer = document.getElementById('products-container');
+        const priceRange = document.getElementById('price-range');
+        const priceValue = document.getElementById('price-value');
+        const applyFiltersButton = document.getElementById('apply-filters');
+        const categoryCheckboxes = document.querySelectorAll('input[data-category]');
+        const ratingRadios = document.querySelectorAll('input[name="rating"]');
+
+        // Format price with Indian Rupee symbol and commas
+        function formatPrice(price) {
+            return '₹' + price.toLocaleString('en-IN');
+        }
+
+        // Display initial products
+        displayProducts(products);
+
+        // Event Listeners
+        priceRange.addEventListener('input', () => {
+            priceValue.textContent = formatPrice(parseInt(priceRange.value));
+        });
+
+        applyFiltersButton.addEventListener('click', applyFilters);
+
+        // Function to display products
+        function displayProducts(productsToShow) {
+            productsContainer.innerHTML = '';
+            
+            if (productsToShow.length === 0) {
+                productsContainer.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-search"></i>
+                        <h3>No products found</h3>
+                        <p>Try adjusting your filters to see more products.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            productsToShow.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Generate star rating HTML
+                const fullStars = Math.floor(product.rating);
+                const halfStar = product.rating % 1 >= 0.5;
+                let starsHTML = '';
+                
+                for (let i = 0; i < 5; i++) {
+                    if (i < fullStars) {
+                        starsHTML += '<i class="fas fa-star"></i>';
+                    } else if (i === fullStars && halfStar) {
+                        starsHTML += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        starsHTML += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">${formatPrice(product.price)}</div>
+                        <div class="product-rating">
+                            ${starsHTML}
+                            <span>(${product.rating})</span>
+                        </div>
+                    </div>
+                `;
+                
+                productsContainer.appendChild(productCard);
+            });
+        }
+
+        // Function to apply filters
+        function applyFilters() {
+            // Get selected categories
+            const selectedCategories = Array.from(categoryCheckboxes)
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.dataset.category);
+            
+            // Get selected rating
+            const selectedRating = Array.from(ratingRadios)
+                .find(radio => radio.checked).value;
+            
+            // Get max price
+            const maxPrice = parseInt(priceRange.value);
+            
+            // Filter products
+            const filteredProducts = products.filter(product => {
+                // Category filter
+                if (!selectedCategories.includes(product.category)) {
+                    return false;
+                }
+                
+                // Price filter
+                if (product.price > maxPrice) {
+                    return false;
+                }
+                
+                // Rating filter
+                if (selectedRating !== 'all' && product.rating < parseFloat(selectedRating)) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Display filtered products
+            displayProducts(filteredProducts);
+        }
+    </script>
+</body>
+</html>
